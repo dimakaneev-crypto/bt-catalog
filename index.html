@@ -20,14 +20,14 @@ input,textarea{font:inherit;color:var(--tx)}
 #hd .w{flex:1;min-width:0;line-height:1.15}
 #hd .w b{display:block;color:var(--gold);font-weight:800;letter-spacing:.12em;font-size:14px}
 #hd .w span{display:block;color:#CFC6B2;font-size:11.5px;letter-spacing:.04em}
-#hd .cartb{flex:none;border:1px solid #4a4a4a;border-radius:9px;padding:6px 10px;color:#EDE3CC;font-size:13px}
+#hd .cartb{flex:none;border:1px solid #4a4a4a;border-radius:9px;padding:6px 10px;color:#EDE3CC;font-size:13px;min-height:38px}
 #hd .cartb i{font-style:normal;color:var(--gold);font-weight:700}
 #top{position:sticky;top:0;z-index:5;background:var(--ink2);padding:8px 12px 6px;box-shadow:0 2px 6px rgba(0,0,0,.18)}
 #sw{position:relative}
 input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 #q{width:100%;border:1px solid #444;border-radius:10px;background:#fff;padding:10px 36px 10px 12px;outline:none;font-size:16px}
 #q:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(212,167,44,.35)}
-#qx{position:absolute;right:6px;top:7px;width:28px;height:28px;color:var(--hint);font-size:17px;display:none}
+#qx{position:absolute;right:2px;top:2px;width:38px;height:38px;color:var(--hint);font-size:17px;display:none}
 #crumb{margin:7px 0 0;color:#BDB4A0;font-size:13px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
 #crumb::-webkit-scrollbar{display:none}
 #crumb b{color:#fff;font-weight:600}
@@ -35,7 +35,7 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 #chips{display:flex;gap:6px;overflow-x:auto;padding:7px 0 2px;scrollbar-width:none}
 #chips:empty{display:none}
 #chips::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid #5a5a5a;border-radius:16px;padding:5px 11px;font-size:13px;color:#EDE3CC}
+.chip{flex:none;border:1px solid #5a5a5a;border-radius:18px;padding:7px 12px;font-size:13px;color:#EDE3CC;min-height:36px}
 .chip.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}
 #list{padding:0 0 96px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 10px 2px}
@@ -46,17 +46,34 @@ border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12p
 .row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-bottom:1px solid var(--sep);background:var(--card)}
 .row.g{cursor:pointer}.row.g .nm{font-weight:500}
 .row.g:active,.tile:active{background:#F3EAD3}
-.nm{flex:1;min-width:0;word-wrap:break-word;overflow-wrap:anywhere}
+.nm{flex:1;min-width:0;word-wrap:break-word;overflow-wrap:break-word;word-break:normal;-webkit-hyphens:auto;hyphens:auto}   /* 4.8.2: перенос по слогам, без разрыва слова по буквам */
+.row .ph{width:56px;height:56px;flex:0 0 56px;align-self:flex-start;border-radius:8px;object-fit:contain;background:#fff;border:1px solid var(--sep);box-sizing:border-box}
+.row .ph0{display:flex;align-items:center;justify-content:center;color:var(--hint);font-size:20px;background:var(--bg2)}
+#phv{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:99;padding:12px}
+#phv img{max-width:96vw;max-height:80vh;border-radius:10px;background:#fff}
+#phv img.th{width:200px;height:200px;object-fit:contain}
+#phv .er{color:#EDE3CC;font-size:14px;margin-top:10px;text-align:center}
+#phv .cl{margin-top:14px;min-width:140px;min-height:44px;border-radius:11px;background:var(--gold);color:#141414;font-weight:700;font-size:16px;padding:0 18px}
+/* 4.8.2: узкий экран — счётчик количества на второй строке, название целиком */
+@media (max-width:420px){.row.rq{flex-wrap:wrap}.row.rq .nm{flex:1 0 60%}.row.rq .st{margin-left:auto}}
+/* 4.8.2: тёмная тема Telegram — цвета из TG.themeParams, фирменный золотой акцент сохраняется */
+html.dark{--bg:#17181A;--card:#212226;--line:#36373D;--tx:#F1EEE6;--hint:#A8A49A;--ok:#86D993;--okbg:#1E3A24;--wt:#C9C4B8;--wtbg:#2E2F34;
+--goldd:#E9C766;--link:#E9C766;--bg2:#2A2B30;--inp:#2A2B30}
+html.dark .row.g:active,html.dark .tile:active{background:#2E2B22}
+html.dark #q,html.dark .fld input,html.dark .fld textarea,html.dark .own input{background:var(--inp);border-color:var(--line);color:var(--tx)}
+html.dark #note.warn{color:#F2D98A;background:#2E2816;border-bottom-color:var(--line)}
+html.dark .cnt2.lim{color:#FF8A80}
+html.dark .chip[data-a=obpick]{color:var(--goldd)!important;border-color:var(--line)!important}
 .cnt{color:var(--hint);font-size:12.5px;flex:none}
 .cnt .av{color:var(--ok)}
 .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;color:var(--hint);font-size:12.5px;margin-top:4px}
 .pill{border-radius:6px;padding:1px 6px;font-size:11.5px;font-weight:600}
 .b-ok{background:var(--okbg);color:var(--ok)}.b-w{background:var(--wtbg);color:var(--wt)}
 .br{color:var(--goldd);font-weight:600}
-.add{flex:none;width:40px;height:36px;border-radius:10px;background:var(--gold);color:var(--ink);font-size:22px;line-height:36px;font-weight:600}
+.add{flex:none;width:44px;height:40px;border-radius:10px;background:var(--gold);color:var(--ink);font-size:22px;line-height:40px;font-weight:600}
 .st{flex:none;display:flex;align-items:center;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
-.st button{width:32px;height:34px;font-size:20px;color:var(--goldd);font-weight:600}
-.st input{width:50px;height:34px;border:0;background:transparent;text-align:center;font-size:15px;outline:none}
+.st button{width:38px;height:40px;font-size:20px;color:var(--goldd);font-weight:600}
+.st input{width:50px;height:40px;border:0;background:transparent;text-align:center;font-size:15px;outline:none}
 .st .u{font-size:12px;color:var(--hint);padding:0 4px 0 0;min-width:22px}
 .st .u.sw{color:var(--goldd);text-decoration:underline dotted}
 .empty{padding:28px 16px;color:var(--hint);text-align:center}
@@ -65,11 +82,15 @@ border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12p
 .fld{padding:6px 12px}
 .fld input,.fld textarea{width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;outline:none;font-size:16px}
 .fld textarea{min-height:64px;resize:vertical}
-.del{flex:none;width:30px;height:30px;color:var(--hint);font-size:18px}
+.fld textarea#ob{min-height:46px;overflow:hidden;resize:none}
+.cnt2{display:block;text-align:right;color:var(--hint);font-size:12px;margin-top:3px}
+.cnt2.lim{color:#9B1C1C}
+.rep{display:block;width:calc(100% - 24px);margin:8px 12px;padding:12px;border-radius:10px;border:1.5px solid var(--gold);color:var(--goldd);font-weight:600;text-align:left}
+.del{flex:none;width:40px;height:40px;color:var(--hint);font-size:18px}
 .own{display:flex;gap:6px;padding:6px 12px}
 .own input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;outline:none;font-size:16px}
 .own input.q{flex:none;width:70px}
-.own button{flex:none;padding:0 12px;border-radius:10px;background:var(--ink);color:var(--gold);font-weight:600}
+.own button{flex:none;padding:0 12px;border-radius:10px;background:var(--ink);color:var(--gold);font-weight:600;min-height:44px;min-width:44px}
 #bar{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--ink);display:none;z-index:6}
 #bar button{width:100%;height:48px;border-radius:11px;background:var(--gold);color:var(--ink);font-weight:700;font-size:16px}
 #note{padding:10px 12px;color:var(--hint);font-size:12.5px}
@@ -81,7 +102,7 @@ mark{background:rgba(212,167,44,.35);color:inherit;border-radius:2px}
 </style>
 </head>
 <body>
-<div id="hd"><img src="logo.jpg" alt="" width="34" height="34"><div class="w"><b>BRILLIANT TRADE</b><span>Каталог · цены по запросу</span></div><button class="cartb" data-a="cart" id="cartb">Запрос КП <i id="cartn">0</i></button></div>
+<div id="hd"><img src="logo.jpg" alt="" width="34" height="34"><div class="w"><b>BRILLIANT TRADE</b><span>Каталог · цены по запросу</span></div><button class="cartb" data-a="cart" id="cartb">Заявка <i id="cartn">0</i></button></div>
 <div id="top">
   <div id="sw"><input id="q" type="search" placeholder="Поиск: автомат 16, ввг 3х2,5, ротбанд" autocomplete="off" enterkeyhint="search">
   <button id="qx" aria-label="Очистить">✕</button></div>
@@ -95,7 +116,7 @@ mark{background:rgba(212,167,44,.35);color:inherit;border-radius:2px}
 /* Каталог BRILLIANT TRADE — Telegram Mini App. Одна страница, без библиотек. Цен нет: корзина = запрос КП.
    Данные: data/version.json (rev) → data/c/<rev>.json; копия в localStorage — повторное открытие без загрузки каталога. */
 var TG = null, CAT = null, IDX = null, BY = {}, KIDS = {}, CNT = {}, AV = {}, OFF = false, VIEW = [], F = {brand: null, avail: false}, CART = null;
-var LIMIT = 4096, PAGE = 60, MAXLINES = 300;
+var LIMIT = 4096, PAGE = 60, MAXLINES = 300, OBMAX = 300, NMAX = 600, OWNMAX = 300;   /* объект, комментарий, своя строка — целиком, без обрезки */
 var $ = function (s) { return document.querySelector(s); };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
 function fq(x) { return (Math.round(x * 1000) / 1000).toString().replace('.', ','); }
@@ -116,13 +137,14 @@ function boot() {
     return get('data/c/' + v.rev + '.json').then(function (d) { store('bt_cat', d); setCatalog(d); });
   }).catch(function () {
     OFF = true;
-    if (!CAT) $('#list').innerHTML = '<div class="empty">Каталог не загрузился. Проверьте интернет и откройте ещё раз.</div>';
+    if (!CAT) $('#list').innerHTML = '<div class="empty">Каталог не загрузился. Проверьте интернет.</div><button class="rep" data-a="reload">Повторить загрузку</button>';
     else render();
   });
 }
 function setCatalog(d) {
   var first = !CAT;
-  CAT = d; BY = {}; KIDS = {}; CNT = {}; AV = {}; OFF = false;
+  CAT = d; BY = {}; KIDS = {}; CNT = {}; AV = {}; OFF = false; PH = {};
+  (d.ph || []).forEach(function (x) { PH[x[0]] = x[1]; });           /* 4.8: фото товаров: код → версия */
   d.g.forEach(function (g) { (KIDS[g[1]] = KIDS[g[1]] || []).push(g[0]); });
   d.i.forEach(function (r, n) { BY[r[0]] = n; });
   d.i.forEach(function (r) { var g = r[3]; while (g !== -1 && g !== undefined) { CNT[g] = (CNT[g] || 0) + 1; if (r[5]) AV[g] = (AV[g] || 0) + 1; g = d.g[g][1]; } });
@@ -237,7 +259,7 @@ function newCart() { return {k: Math.random().toString(36).slice(2, 10) + Date.n
 function ids() { if (!CART.ord) CART.ord = Object.keys(CART.i); return CART.ord.filter(function (id) { return CART.i[id]; }); }   /* порядок добавления */
 function loadCart() { CART = store('bt_cart_' + uid()) || newCart(); if (!CART.i) CART = newCart(); }
 function saveCart() { store('bt_cart_' + uid(), CART); bar(); }
-function cleanCart() { if (!CART) return; Object.keys(CART.i).forEach(function (id) { if (BY[id] === undefined) { CART.gone = (CART.gone || 0) + 1; delete CART.i[id]; } }); CART.ord = ids(); saveCart(); }
+function cleanCart() { if (!CART || !CAT || !CAT.i.length) return; Object.keys(CART.i).forEach(function (id) { if (BY[id] === undefined) { CART.gone = (CART.gone || 0) + 1; delete CART.i[id]; } }); CART.ord = ids(); saveCart(); }
 function lines() { return ids().length + CART.o.length; }
 function setQty(id, q) { id = String(id); var o = ids(); if (q > 0) { var c = CART.i[id] || {q: 0, u: 0}; c.q = Math.round(q * 1000) / 1000; CART.i[id] = c; if (o.indexOf(id) < 0) o.push(id); } else { delete CART.i[id]; o = o.filter(function (x) { return x !== id; }); } CART.ord = o; saveCart(); }
 
@@ -266,11 +288,16 @@ function packets() {                 /* что отправить: одно со
 }
 function submit() {
   if (!lines()) return;
+  if (launchedInTG && !inTG()) return waitTG(submit);       /* окно из Telegram, а скрипт Telegram ещё не пришёл — не «вне Telegram» */
   var p = (CART.part && CART.part.k === CART.k) ? CART.part.left : packets();
   var total = (CART.part && CART.part.k === CART.k) ? CART.part.total : p.length;
   var send = p[0], left = p.slice(1);
   if (left.length) { CART.part = {k: CART.k, left: left, total: total}; saveCart(); }
-  else { CART = newCart(); saveCart(); }                        /* всё ушло — корзина пуста */
+  else {                                                         /* всё ушло — корзина пуста; прошлый запрос — для «Повторить» */
+    store('bt_last_' + uid(), {ts: new Date(Date.now() + 5 * 3600000).toISOString(), i: CART.i, ord: ids(), o: CART.o, ob: CART.ob, n: CART.n});
+    if (CART.ob) store('bt_obs_' + uid(), [CART.ob].concat((store('bt_obs_' + uid()) || []).filter(function (x) { return x !== CART.ob; })).slice(0, 8));
+    CART = newCart(); saveCart();
+  }
   if (inTG()) { hap('medium'); TG.sendData(send); return; }     /* Telegram закрывает окно и присылает данные боту */
   $('#list').innerHTML = '<div class="sec">Проверка вне Telegram: это ушло бы боту (' + bytes(send) + ' байт, часть ' +
     (total - left.length) + ' из ' + total + ')</div><div id="dbg">' + esc(send) + '</div>';
@@ -278,11 +305,22 @@ function submit() {
   bar();
 }
 function inTG() { return !!(TG && TG.sendData && TG.platform && TG.platform !== 'unknown'); }
+/* скрипт Telegram пришёл позже 3 секунд (медленная сеть): ждём до 15 с, корзина при этом не трогается */
+function waitTG(cb) {
+  var n = 0;
+  $('#crumb').innerHTML = '<b>Подключаюсь к Telegram…</b>';
+  (function w() {
+    if (window.Telegram && window.Telegram.WebApp && !inTG()) attachTG();
+    if (inTG()) { render(); return cb(); }
+    if (++n > 60) { $('#crumb').innerHTML = '<b>Telegram не ответил.</b> Заявка сохранена — закройте каталог и откройте снова из бота.'; return; }
+    setTimeout(w, 250);
+  })();
+}
 
 /* ───────── экраны ───────── */
 function cur() { return VIEW[VIEW.length - 1]; }
 function go(v) { VIEW.push(v); render(); window.scrollTo(0, 0); }
-function back() { if (VIEW.length > 1) { VIEW.pop(); if (cur().t !== 'search') $('#q').value = ''; render(); } }
+function back() { if (phClose()) return; if (VIEW.length > 1) { VIEW.pop(); if (cur().t !== 'search') $('#q').value = ''; render(); } }
 function gname(g) { return CAT.g[g][2]; }
 function cntHTML(g) { return CNT[g] + (AV[g] ? ' · <span class="av">в наличии ' + AV[g] + '</span>' : ''); }
 function grow(g) { return '<div class="row g" data-a="grp" data-g="' + g + '"><div class="nm">' + esc(gname(g)) + '<span class="meta">' + cntHTML(g) + '</span></div><div class="cnt">›</div></div>'; }
@@ -302,6 +340,26 @@ function chips(ns) {
   });
   $('#chips').innerHTML = h;
 }
+var PH = {};
+/* 4.8.2: крупное фото — кнопка «Закрыть», «Назад» Telegram закрывает; не загрузилось — миниатюра или понятный текст */
+function phOpen(pid) {
+  phClose();
+  var v = document.createElement('div'); v.id = 'phv';
+  v.innerHTML = '<img alt="" src="' + esc(CAT.pu + pid + '.jpg?f=1&v=' + PH[pid]) + '"><button class="cl" data-a="phclose">Закрыть</button>';
+  var im = v.querySelector('img'), tried = false;
+  im.onerror = function () {
+    if (!tried) { tried = true; im.className = 'th'; im.src = CAT.pu + pid + '.jpg?v=' + PH[pid]; return; }
+    im.remove(); var e = document.createElement('div'); e.className = 'er'; e.textContent = 'Фото не загрузилось. Проверьте интернет.'; v.insertBefore(e, v.firstChild);
+  };
+  v.onclick = function (e) { if (e.target === v) phClose(); };
+  document.body.appendChild(v); nav();
+}
+function phClose() { var v = $('#phv'); if (!v) return false; v.remove(); nav(); return true; }
+function phImg(id) {
+  if (!CAT.pu) return '';                                          /* фото выключены — список как прежде */
+  if (PH[id] === undefined) return '<span class="ph ph0" aria-hidden="true">📦</span>';   /* та же ячейка — строки ровные */
+  return '<img class="ph" loading="lazy" decoding="async" alt="" data-a="photo" data-id="' + id + '" src="' + esc(CAT.pu + id + '.jpg?v=' + PH[id]) + '" onerror="this.outerHTML=\'<span class=&quot;ph ph0&quot;>📦</span>\'">';
+}
 function itemRow(n, hl) {
   var r = CAT.i[n], id = r[0], c = CART.i[id], u = CAT.u[r[2]], pk = r[6];
   var nm = esc(r[1]);
@@ -310,8 +368,8 @@ function itemRow(n, hl) {
     '<span>' + esc(u) + (pk ? ' · 1 ' + esc(CAT.u[pk[0]]) + ' = ' + fq(pk[1]) + ' ' + esc(u) : '') + '</span>';
   var act = c ? '<div class="st"><button data-a="minus" data-id="' + id + '">−</button><input inputmode="decimal" data-a="qty" data-id="' + id + '" value="' + fq(c.q) +
     '"><span class="u' + (pk ? ' sw' : '') + '" data-a="unit" data-id="' + id + '">' + esc(c.u && pk ? CAT.u[pk[0]] : u) + '</span><button data-a="plus" data-id="' + id + '">+</button></div>'
-    : '<button class="add" data-a="plus" data-id="' + id + '" aria-label="В запрос">+</button>';
-  return '<div class="row"><div class="nm">' + nm + '<span class="meta">' + meta + '</span></div>' + act + '</div>';
+    : '<button class="add" data-a="plus" data-id="' + id + '" aria-label="В заявку">+</button>';
+  return '<div class="row' + (c ? ' rq' : '') + '">' + phImg(id) + '<div class="nm">' + nm + '<span class="meta">' + meta + '</span></div>' + act + '</div>';
 }
 function itemsHTML(ns, hl, shown) {
   var h = ns.slice(0, shown).map(function (n) { return itemRow(n, hl); }).join('');
@@ -326,8 +384,10 @@ function render() {
     cr = '<b>Каталог</b> · ' + CAT.n + ' позиций, в наличии ' + CAT.avail;
     chips(null);
     h = (OFF ? '<div id="note" class="warn">Нет связи. Показан сохранённый каталог от ' + dt(CAT.ts) + '.</div>' : '');
+    if (!CAT.i.length) h += '<div class="empty">Каталог сейчас обновляется — позиций пока нет. Напишите, что нужно, строкой ниже: менеджер подберёт товар и пришлёт КП в чат.</div>' +
+      '<div class="own"><input id="on" placeholder="Что нужно, например: кабель ВВГ 3×2,5"><input class="q" id="oq2" inputmode="decimal" placeholder="Кол."><button data-a="ownadd2" aria-label="Добавить">+</button></div>';
     h += '<div class="tiles">' + (KIDS[-1] || []).map(tile).join('') + '</div>';
-    h += '<div id="note">Цены — в коммерческом предложении. Добавьте товары и нажмите «Запросить КП»: менеджер пришлёт цены и сроки в чат. Каталог обновлён ' + dt(CAT.ts) + '.</div>';
+    h += '<div id="note">Цены — в коммерческом предложении. Добавьте товары и нажмите «Оформить заявку»: менеджер пришлёт цены и сроки в чат. Каталог обновлён ' + dt(CAT.ts) + '.</div>';
   } else if (v.t === 'grp') {
     cr = '<a href="#" data-a="up" data-n="0">Каталог</a> › ' + path(v.g).map(function (g, k, a) { return k === a.length - 1 ? '<b>' + esc(gname(g)) + '</b>' : '<a href="#" data-a="up" data-n="' + (k + 1) + '">' + esc(gname(g)) + '</a>'; }).join(' › ');
     var kids = KIDS[v.g] || [];
@@ -343,41 +403,56 @@ function render() {
     chips(r.items); var ns2 = filtered(r.items);
     cr = (r.fixed ? 'Ищу «' + esc(r.fixed) + '» · ' : '') + (r.exact ? 'Найдено: <b>' + ns2.length + '</b>' : (ns2.length ? 'Точного совпадения нет — похожее: <b>' + ns2.length + '</b>' : 'Ничего не найдено'));
     h = itemsHTML(ns2, r.toks, v.shown || PAGE);
-    h += '<div class="sec">Нет нужного?</div><div class="own"><input class="q" inputmode="decimal" placeholder="Кол." id="oq"><button data-a="ownadd">Добавить «' +
-      esc(v.q.slice(0, 40)) + '» строкой</button></div><div id="note">Менеджер подберёт позицию сам.</div>';
+    h += '<div class="sec">Нет нужного?</div><div class="own"><input class="q" inputmode="decimal" placeholder="Кол." id="oq"><button data-a="ownadd">Добавить строкой</button></div>' +
+      '<div id="note">В заявку уйдёт строка «' + esc(v.q) + '» — менеджер подберёт позицию сам.</div>';
   } else if (v.t === 'cart') {
     chips(null);
-    cr = '<b>Запрос КП</b> · ' + lines() + ' поз.';
+    cr = '<b>Заявка</b> · ' + lines() + ' поз.';
     var cl = ids().map(function (id) { return BY[id]; }).filter(function (n) { return n !== undefined; });
     h = (CART.gone ? '<div id="note">' + CART.gone + ' поз. убрано: их больше нет в каталоге.</div>' : '');
     h += cl.map(function (n) { return itemRow(n); }).join('');
     h += CART.o.map(function (o, k) { return '<div class="row"><div class="nm">' + esc(o.n) + '<span class="meta">своей строкой · ' + fq(o.q) + ' ' + esc(o.u) +
       '</span></div><button class="del" data-a="odel" data-k="' + k + '">✕</button></div>'; }).join('');
-    if (!lines()) h += '<div class="empty">Пока пусто. Найдите товар поиском или в разделах.</div>';
+    if (!lines()) {
+      h += '<div class="empty">Пока пусто. Найдите товар поиском или в разделах.</div>';
+      var last = store('bt_last_' + uid());
+      if (last && last.ord && (last.ord.length || (last.o || []).length)) h += '<button class="rep" data-a="repeat">Повторить прошлую заявку от ' + dt(last.ts) + ' · ' + (last.ord.length + (last.o || []).length) + ' поз.</button>';
+    }
     h += '<div class="sec">Своей строкой</div><div class="own"><input id="on" placeholder="Что нужно"><input class="q" id="oq2" inputmode="decimal" placeholder="Кол."><button data-a="ownadd2">+</button></div>';
-    h += '<div class="sec">Объект и срок</div><div class="fld"><input id="ob" maxlength="100" placeholder="Например: Чиланзар, 5 этаж; к пятнице" value="' + esc(CART.ob) + '"></div>';
-    h += '<div class="sec">Комментарий</div><div class="fld"><textarea id="cm" maxlength="300" placeholder="Доставка, аналоги, контакт на объекте">' + esc(CART.n) + '</textarea></div>';
-    if (CART.part && CART.part.k === CART.k) h += '<div id="note">Запрос большой: отправлено частей ' + (CART.part.total - CART.part.left.length) + ' из ' + CART.part.total + '. Нажмите «Отправить» для следующей части.</div>';
-    if (lines()) h += '<button class="more" data-a="clear">Очистить запрос</button>';
+    var obs = (store('bt_obs_' + uid()) || []).filter(function (x) { return x && x !== CART.ob; }).slice(0, 5);
+    h += '<div class="sec">Объект и срок</div><div class="fld"><textarea id="ob" rows="1" maxlength="' + OBMAX + '" placeholder="Например: Чиланзар, 5 этаж; к пятнице">' + esc(CART.ob) + '</textarea><span class="cnt2" id="obc"></span></div>';
+    if (obs.length) h += '<div id="chipsob" class="own" style="flex-wrap:wrap">' + obs.map(function (o, k) { return '<button class="chip" style="color:var(--goldd);border-color:var(--line);text-align:left;white-space:normal" data-a="obpick" data-k="' + k + '">' + esc(o) + '</button>'; }).join('') + '</div>';
+    h += '<div class="sec">Комментарий</div><div class="fld"><textarea id="cm" maxlength="' + NMAX + '" placeholder="Доставка, аналоги, контакт на объекте">' + esc(CART.n) + '</textarea><span class="cnt2" id="cmc"></span></div>';
+    if (CART.part && CART.part.k === CART.k) h += '<div id="note">Заявка большая: отправлено частей ' + (CART.part.total - CART.part.left.length) + ' из ' + CART.part.total + '. Нажмите «Отправить» для следующей части.</div>';
+    if (lines()) h += '<button class="more" data-a="clear">Очистить заявку</button>';
   }
   $('#crumb').innerHTML = cr; $('#crumb').scrollLeft = 9999;
   $('#list').innerHTML = h;
+  if ($('#ob')) { fitH($('#ob')); counters(); }
   nav(); bar();
 }
 function nav() {
-  var deep = VIEW.length > 1;
+  var deep = VIEW.length > 1 || !!$('#phv');
   if (TG && TG.BackButton) { if (deep) TG.BackButton.show(); else TG.BackButton.hide(); }
 }
 function bar() {
   if (!CAT) return;
-  var n = lines(), inCart = cur().t === 'cart', txt = inCart ? (n ? (CART.part && CART.part.k === CART.k ? 'Отправить следующую часть' : 'Отправить запрос КП · ' + n + ' поз.') : '') : (n ? 'Запросить КП · ' + n + ' поз.' : '');
+  var n = lines(), inCart = cur().t === 'cart', txt = inCart ? (n ? (CART.part && CART.part.k === CART.k ? 'Отправить следующую часть' : 'Отправить заявку · ' + n + ' поз.') : '') : (n ? 'Оформить заявку · ' + n + ' поз.' : '');
   $('#cartn').textContent = n;
   var MB = inTG() && TG.MainButton ? TG.MainButton : null;
   if (MB) { if (txt) { MB.setText(txt); MB.show(); } else MB.hide(); $('#bar').style.display = 'none'; return; }
   $('#bar').style.display = txt ? 'block' : 'none'; $('#barb').textContent = txt;
 }
 function mainClick() { if (cur().t === 'cart') { saveFields(); submit(); } else { $('#q').value = ''; go({t: 'cart'}); } }
-function saveFields() { var a = $('#ob'), b = $('#cm'); if (a) CART.ob = a.value.slice(0, 100); if (b) CART.n = b.value.slice(0, 300); saveCart(); }
+/* поле объекта растёт по тексту; счётчик знаков — когда до предела осталось меньше сотни (обрезки без предупреждения нет) */
+function fitH(t) { t.style.height = 'auto'; t.style.height = Math.max(46, t.scrollHeight + 2) + 'px'; }
+function counters() {
+  [['#ob', '#obc', OBMAX], ['#cm', '#cmc', NMAX]].forEach(function (x) {
+    var f = $(x[0]), c = $(x[1]); if (!f || !c) return; var n = f.value.length;
+    c.textContent = n > x[2] - 100 ? n + ' из ' + x[2] + ' знаков' : ''; c.className = 'cnt2' + (n >= x[2] ? ' lim' : '');
+  });
+}
+function saveFields() { var a = $('#ob'), b = $('#cm'); if (a) CART.ob = a.value; if (b) CART.n = b.value; saveCart(); }
 
 /* ───────── события ───────── */
 document.addEventListener('click', function (e) {
@@ -386,30 +461,39 @@ document.addEventListener('click', function (e) {
   if (a === 'up') { e.preventDefault(); var n = +el.getAttribute('data-n'); var keep = []; VIEW.forEach(function (x) { if (x.t === 'home' || (x.t === 'grp' && path(x.g).length <= n)) keep.push(x); });
     VIEW = keep.length ? keep : [{t: 'home'}]; while (VIEW.length > 1 && cur().t === 'grp' && path(cur().g).length > n) VIEW.pop(); render(); return; }
   if (a === 'cart') { if (cur().t !== 'cart') { $('#q').value = ''; go({t: 'cart'}); } return; }
+  if (a === 'photo') { phOpen(el.getAttribute('data-id')); return; }
+  if (a === 'phclose') { phClose(); return; }
   if (a === 'grp') { F.brand = null; go({t: 'grp', g: +el.getAttribute('data-g')}); return; }
   if (a === 'avail') { F.avail = !F.avail; render(); return; }
   if (a === 'brand') { var b = +el.getAttribute('data-b'); F.brand = F.brand === b ? null : b; render(); return; }
   if (a === 'more') { v.shown = (v.shown || PAGE) + PAGE; render(); return; }
   if (a === 'plus' || a === 'minus') {
-    if (lines() >= MAXLINES && !CART.i[id]) { alert('В одном запросе до ' + MAXLINES + ' строк. Отправьте этот и соберите следующий.'); return; }
+    if (lines() >= MAXLINES && !CART.i[id]) { alert('В одной заявке до ' + MAXLINES + ' строк. Отправьте этот и соберите следующий.'); return; }
     var c = CART.i[id], q = c ? c.q : 0; setQty(id, a === 'plus' ? Math.floor(q) + 1 : Math.ceil(q) - 1); hap(); refreshRow(el, id); return; }
   if (a === 'unit') { var r = CAT.i[BY[id]]; if (r[6] && CART.i[id]) { CART.i[id].u = CART.i[id].u ? 0 : 1; saveCart(); refreshRow(el, id); } return; }
   if (a === 'odel') { CART.o.splice(+el.getAttribute('data-k'), 1); saveCart(); render(); return; }
   if (a === 'ownadd' || a === 'ownadd2') {
     var nm = a === 'ownadd' ? v.q : ($('#on').value || ''), qq = parseFloat(String($(a === 'ownadd' ? '#oq' : '#oq2').value || '1').replace(',', '.'));
-    nm = clean(nm).slice(0, 80); if (!nm) return; if (!(qq > 0)) qq = 1;
+    nm = clean(nm).slice(0, OWNMAX); if (!nm) return; if (!(qq > 0)) qq = 1;
     var m = nm.match(/^(.*?)[\s—–-]+(\d+(?:[.,]\d+)?)\s*(шт|м|кг|мешк\w*|уп\w*|рул\w*|л|м2|м3)?\.?$/i); var unit = 'шт';
     if (m && a === 'ownadd2' && !$('#oq2').value) { nm = m[1]; qq = parseFloat(m[2].replace(',', '.')); unit = m[3] || 'шт'; }
-    if (CART.o.length >= 30) { alert('Своей строкой — до 30 позиций в одном запросе.'); return; }
+    if (CART.o.length >= 30) { alert('Своей строкой — до 30 позиций в одной заявке.'); return; }
     CART.o.push({n: nm, q: qq, u: unit}); saveCart(); hap();
     if (a === 'ownadd') { $('#q').value = ''; VIEW = [{t: 'home'}]; go({t: 'cart'}); } else render(); return; }
-  if (a === 'clear') { if (confirm('Очистить запрос?')) { CART = newCart(); saveCart(); render(); } return; }
+  if (a === 'clear') { if (confirm('Очистить заявку?')) { CART = newCart(); saveCart(); render(); } return; }
+  if (a === 'reload') { $('#list').innerHTML = '<div class="empty">Загружаю каталог…</div>'; boot(); return; }
+  if (a === 'obpick') { var ol = (store('bt_obs_' + uid()) || []).filter(function (x) { return x && x !== CART.ob; }); CART.ob = ol[+el.getAttribute('data-k')] || CART.ob; saveCart(); render(); return; }
+  if (a === 'repeat') {
+    var L = store('bt_last_' + uid()) || {}, gone = 0;
+    (L.ord || []).forEach(function (id) { if (BY[id] !== undefined && L.i[id]) { CART.i[id] = L.i[id]; CART.ord.push(String(id)); } else gone++; });
+    CART.o = (L.o || []).slice(); CART.ob = L.ob || ''; CART.n = L.n || ''; CART.gone = gone; saveCart(); hap(); render(); return;
+  }
 });
 document.addEventListener('change', function (e) {
   var el = e.target; if (el.getAttribute('data-a') !== 'qty') return;
   var q = parseFloat(String(el.value).replace(',', '.')); setQty(el.getAttribute('data-id'), q > 0 ? q : 0); refreshRow(el, el.getAttribute('data-id'));
 });
-document.addEventListener('input', function (e) { if (e.target.id === 'ob' || e.target.id === 'cm') saveFields(); });
+document.addEventListener('input', function (e) { if (e.target.id === 'ob' || e.target.id === 'cm') { if (e.target.id === 'ob') fitH(e.target); counters(); saveFields(); } });
 function refreshRow(el, id) {
   var row = el.closest('.row'); if (!row) return render();
   if (cur().t === 'cart' && !CART.i[id]) return render();
@@ -428,16 +512,39 @@ $('#q').addEventListener('keydown', function (e) { if (e.key === 'Enter') this.b
 $('#qx').addEventListener('click', function () { $('#q').value = ''; while (VIEW.length > 1 && cur().t === 'search') VIEW.pop(); render(); });
 $('#barb').addEventListener('click', mainClick);
 
-function init() {
+function attachTG() {
+  var web = CART;
   TG = window.Telegram && window.Telegram.WebApp || null;
-  if (TG) {
-    try { TG.ready(); TG.expand(); } catch (e) {}
-    try { TG.setHeaderColor('#141414'); TG.setBackgroundColor('#F6F1E6'); if (TG.setBottomBarColor) TG.setBottomBarColor('#141414'); } catch (e) {}
-    try { TG.MainButton.setParams({color: '#D4A72C', text_color: '#141414'}); } catch (e) {}
-    try { if (TG.isVersionAtLeast && TG.isVersionAtLeast('7.7')) TG.disableVerticalSwipes(); } catch (e) {}
-    try { TG.BackButton.onClick(back); TG.MainButton.onClick(mainClick); } catch (e) {}
+  if (!TG || attachTG.done) return;
+  attachTG.done = true;
+  try { TG.ready(); TG.expand(); } catch (e) {}
+  theme();
+  try { TG.onEvent('themeChanged', theme); } catch (e) {}
+  try { TG.MainButton.setParams({color: '#D4A72C', text_color: '#141414'}); } catch (e) {}
+  try { if (TG.isVersionAtLeast && TG.isVersionAtLeast('7.7')) TG.disableVerticalSwipes(); } catch (e) {}
+  try { TG.BackButton.onClick(back); TG.MainButton.onClick(mainClick); } catch (e) {}
+  if (web) {                                   /* корзина, собранная до прихода скрипта, — к корзине этого клиента */
+    loadCart();
+    if (!lines() && web.i && (Object.keys(web.i).length || (web.o || []).length)) { CART = web; saveCart(); }
+    if (CAT) render();
   }
+}
+/* 4.8.2: тема Telegram: тёмная — цвета фона, карточек и текста из TG.themeParams; шапка и золотой акцент — фирменные */
+function theme() {
+  var dark = !!(TG && TG.colorScheme === 'dark'), tp = (TG && TG.themeParams) || {}, st = document.documentElement.style;
+  document.documentElement.className = dark ? 'dark' : '';
+  var ok = function (c) { return typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c); };
+  var set = function (k, c) { if (dark && ok(c)) st.setProperty(k, c); else st.removeProperty(k); };
+  set('--bg', tp.bg_color); set('--card', tp.secondary_bg_color); set('--tx', tp.text_color); set('--hint', tp.hint_color);
+  var bg = dark ? (ok(tp.bg_color) ? tp.bg_color : '#17181A') : '#F6F1E6';
+  try { TG.setHeaderColor('#141414'); TG.setBackgroundColor(bg); if (TG.setBottomBarColor) TG.setBottomBarColor('#141414'); } catch (e) {}
+}
+function init() {
+  attachTG();
   loadCart(); boot(); render();
+  if (!TG && launchedInTG) (function late(n) {                 /* скрипт Telegram опоздал: подключить, когда придёт */
+    if (window.Telegram && window.Telegram.WebApp) { attachTG(); bar(); } else if (n < 120) setTimeout(function () { late(n + 1); }, 250);
+  })(0);
 }
 var waited = 0, launchedInTG = /tgWebApp/.test(location.hash + location.search);   /* Telegram передаёт параметры запуска в адресе */
 (function wait() { if ((window.Telegram && window.Telegram.WebApp) || !launchedInTG || waited > 120) init(); else { waited++; setTimeout(wait, 25); } })();
