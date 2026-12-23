@@ -115,7 +115,7 @@ mark{background:rgba(212,167,44,.35);color:inherit;border-radius:2px}
 "use strict";
 /* Каталог BRILLIANT TRADE — Telegram Mini App. Одна страница, без библиотек. Цен нет: корзина = запрос КП.
    Данные: data/version.json (rev) → data/c/<rev>.json; копия в localStorage — повторное открытие без загрузки каталога. */
-var TG = null, CAT = null, IDX = null, BY = {}, KIDS = {}, CNT = {}, AV = {}, OFF = false, VIEW = [], F = {brand: null, avail: false}, CART = null;
+var TG = null, CAT = null, IDX = null, BY = {}, KIDS = {}, CNT = {}, AV = {}, OFF = false, VIEW = [], F = {brand: {}, avail: false}, CART = null;
 var LIMIT = 4096, PAGE = 60, MAXLINES = 300, OBMAX = 300, NMAX = 600, OWNMAX = 300;   /* объект, комментарий, своя строка — целиком, без обрезки */
 var $ = function (s) { return document.querySelector(s); };
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
@@ -328,18 +328,29 @@ function tile(g) { return '<button class="tile row g" data-a="grp" data-g="' + g
 function dt(ts) { var m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d:\d\d)/.exec(ts || ''); return m ? m[3] + '.' + m[2] + ' ' + m[4] : ''; }
 function path(g) { var o = []; while (g !== -1) { o.unshift(g); g = CAT.g[g][1]; } return o; }
 function inGroup(g) { var o = []; CAT.i.forEach(function (r, n) { var x = r[3]; while (x !== -1) { if (x === g) { o.push(n); break; } x = CAT.g[x][1]; } }); return o; }
-function filtered(ns) { return ns.filter(function (n) { var r = CAT.i[n]; return (!F.avail || r[5]) && (F.brand === null || r[4] === F.brand); }); }
+function filtered(ns) { return ns.filter(function (n) { var r = CAT.i[n]; return (!F.avail || r[5]) && (!anyB() || F.brand[r[4] >= 0 ? r[4] : -1]); }); }
+function anyB() { for (var k in F.brand) return true; return false; }
 
 function chips(ns) {
   if (!ns) { $('#chips').innerHTML = ''; return; }
   var av = 0, b = {};
-  ns.forEach(function (n) { var r = CAT.i[n]; if (r[5]) av++; if (r[4] >= 0 && (!F.avail || r[5])) b[r[4]] = (b[r[4]] || 0) + 1; });
+  ns.forEach(function (n) { var r = CAT.i[n]; if (r[5]) av++; if (!F.avail || r[5]) { var x = r[4] >= 0 ? r[4] : -1; b[x] = (b[x] || 0) + 1; } });
+  var none = b[-1] || 0; delete b[-1]; Object.keys(F.brand).forEach(function (k) { if (+k >= 0 && !b[k]) b[k] = 0; });
+  var many = Object.keys(b).length;
   var h = (av || F.avail) ? '<button class="chip' + (F.avail ? ' on' : '') + '" data-a="avail">В наличии · ' + av + '</button>' : '';
-  Object.keys(b).sort(function (x, y) { return b[y] - b[x]; }).forEach(function (k) {
-    h += '<button class="chip' + (F.brand === +k ? ' on' : '') + '" data-a="brand" data-b="' + k + '">' + esc(CAT.b[k]) + ' · ' + b[k] + '</button>';
+  /* 4.9.2: марок можно выбрать несколько; длинный список — с поиском; товары без марки — отдельной кнопкой */
+  if (many > 8) h += '<input class="chip" id="bq" type="search" placeholder="Найти марку" aria-label="Найти марку" style="width:130px" value="' + esc(F.bq || '') + '">';
+  Object.keys(b).sort(function (x, y) { return (F.brand[y] ? 1 : 0) - (F.brand[x] ? 1 : 0) || b[y] - b[x]; }).forEach(function (k) {
+    h += '<button class="chip' + (F.brand[k] ? ' on' : '') + '" data-a="brand" data-b="' + k + '">' + esc(CAT.b[k]) + ' · ' + b[k] + '</button>';
   });
-  $('#chips').innerHTML = h;
+  if (many && (none || F.brand[-1])) h += '<button class="chip' + (F.brand[-1] ? ' on' : '') + '" data-a="brand" data-b="-1">Без марки · ' + none + '</button>';
+  $('#chips').innerHTML = h; bqFilter();
 }
+function bqFilter() {
+  var q = (F.bq || '').toLowerCase(); $('#chips').querySelectorAll('[data-a="brand"]').forEach(function (c) {
+    c.style.display = !q || c.classList.contains('on') || c.textContent.toLowerCase().indexOf(q) >= 0 ? '' : 'none'; });
+}
+document.addEventListener('input', function (e) { if (e.target.id === 'bq') { F.bq = e.target.value.trim(); bqFilter(); } });
 var PH = {};
 /* 4.8.2: крупное фото — кнопка «Закрыть», «Назад» Telegram закрывает; не загрузилось — миниатюра или понятный текст */
 function phOpen(pid) {
@@ -463,9 +474,9 @@ document.addEventListener('click', function (e) {
   if (a === 'cart') { if (cur().t !== 'cart') { $('#q').value = ''; go({t: 'cart'}); } return; }
   if (a === 'photo') { phOpen(el.getAttribute('data-id')); return; }
   if (a === 'phclose') { phClose(); return; }
-  if (a === 'grp') { F.brand = null; go({t: 'grp', g: +el.getAttribute('data-g')}); return; }
+  if (a === 'grp') { F.brand = {}; F.bq = ''; go({t: 'grp', g: +el.getAttribute('data-g')}); return; }
   if (a === 'avail') { F.avail = !F.avail; render(); return; }
-  if (a === 'brand') { var b = +el.getAttribute('data-b'); F.brand = F.brand === b ? null : b; render(); return; }
+  if (a === 'brand') { var b = +el.getAttribute('data-b'); if (F.brand[b]) delete F.brand[b]; else F.brand[b] = 1; render(); return; }
   if (a === 'more') { v.shown = (v.shown || PAGE) + PAGE; render(); return; }
   if (a === 'plus' || a === 'minus') {
     if (lines() >= MAXLINES && !CART.i[id]) { alert('В одной заявке до ' + MAXLINES + ' строк. Отправьте этот и соберите следующий.'); return; }
@@ -504,7 +515,7 @@ $('#q').addEventListener('input', function () {
   clearTimeout(qT); var s = this.value.trim();
   qT = setTimeout(function () {
     if (!s) { while (VIEW.length > 1 && cur().t === 'search') VIEW.pop(); render(); return; }
-    F.brand = null;
+    F.brand = {}; F.bq = '';
     if (cur().t === 'search') { cur().q = s; cur().shown = 0; render(); } else go({t: 'search', q: s});
   }, 150);
 });
